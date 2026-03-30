@@ -1,0 +1,47 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+!.env.sample
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Runtime logs and debug dumps
+*.log
+*.out
+*.err
+debug.txt
+output_log.txt
+verify_dump.txt
+mp1/server_log*.txt
+mp1/server_ui_*.log
+mp1/test_out.json
+mp1/test_out.txt
+
+# Generated runtime data
+mp1/output/**
+mp1/tmp/
+mp1/tmp*/
+mp1/pytest-cache-files-*/
+mp1/corpus/.doc_index.json
+mp1/corpus/.extraction_cache.json
+mp1/nvidia_models.json
+
