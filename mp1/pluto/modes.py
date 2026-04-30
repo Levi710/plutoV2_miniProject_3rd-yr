@@ -160,18 +160,28 @@ def _build_registry() -> dict[str, ModeConfig]:
         raise EnvironmentError("Neither NVIDIA_API_KEY nor GROQ_API_KEY is set.")
 
 
-MODE_REGISTRY: dict[str, ModeConfig] = _build_registry()
+_MODE_REGISTRY: dict[str, ModeConfig] | None = None
+
+
+def _get_registry() -> dict[str, ModeConfig]:
+    """Return the mode registry, building it lazily on first call."""
+    global _MODE_REGISTRY
+    if _MODE_REGISTRY is None:
+        _MODE_REGISTRY = _build_registry()
+    return _MODE_REGISTRY
 
 
 def is_real_switching() -> bool:
     """True if MODE_QUICK and MODE_REASONING use DIFFERENT model_ids."""
-    quick = MODE_REGISTRY["MODE_QUICK"].model_id
-    reasoning = MODE_REGISTRY["MODE_REASONING"].model_id
+    registry = _get_registry()
+    quick = registry["MODE_QUICK"].model_id
+    reasoning = registry["MODE_REASONING"].model_id
     return quick != reasoning
 
 
 def get_mode(mode_name: str) -> ModeConfig:
     """Look up a mode config by name."""
-    if mode_name not in MODE_REGISTRY:
-        raise ValueError(f"Unknown mode: {mode_name}. Valid: {list(MODE_REGISTRY)}")
-    return MODE_REGISTRY[mode_name]
+    registry = _get_registry()
+    if mode_name not in registry:
+        raise ValueError(f"Unknown mode: {mode_name}. Valid: {list(registry)}")
+    return registry[mode_name]
